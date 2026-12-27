@@ -1,0 +1,23 @@
+<section class="container section education-experiment" id="urutkan-permintaan" x-data="requestSequence" aria-labelledby="request-sequence-title">
+  <h2 id="request-sequence-title">Urutkan perjalanan permintaan AI</h2>
+  <p>Susun langkah dari Kirim hingga jawaban tiba. Komputasi dan pendinginan dapat berlangsung bersamaan. Tandai dua langkah yang menunjukkan pemakaian energi di pusat data selama pemrosesan.</p>
+  <ol class="experiment-panel sequence-list" x-cloak>
+    <template x-for="(id, index) in order" :key="id">
+      <li>
+        <strong x-text="$t(steps[id])"></strong>
+        <div class="experiment-actions">
+          <button class="button button-quiet" type="button" :aria-label="$t('Naikkan langkah') + ' · ' + $t(steps[id])" :aria-disabled="index === 0" @click="move(id, -1, $el)">Naik</button>
+          <button class="button button-quiet" type="button" :aria-label="$t('Turunkan langkah') + ' · ' + $t(steps[id])" :aria-disabled="index === order.length - 1" @click="move(id, 1, $el)">Turun</button>
+          <button class="button button-quiet" type="button" :aria-label="$t('Tandai energi') + ' · ' + $t(steps[id])" :aria-pressed="energy.includes(id)" @click="toggleEnergy(id)">Tandai energi</button>
+        </div>
+      </li>
+    </template>
+  </ol>
+  <div class="experiment-actions" x-cloak>
+    <button class="button" type="button" @click="check()">Periksa urutan</button>
+    <button class="button button-quiet" type="button" @click="reset()">Ulangi</button>
+  </div>
+  <p role="status" x-text="$t(feedback)"></p>
+  <noscript><p>Aktifkan JavaScript untuk mengurutkan langkah.</p></noscript>
+  <a href="#jejak-ai">Baca perjalanan prompt</a>
+</section>

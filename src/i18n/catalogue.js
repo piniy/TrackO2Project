@@ -15,10 +15,12 @@ import { campaignMessages } from './campaign-messages.js';
 import { gameMessages } from './game-messages.js';
 import { formulaMessages } from '../features/formula.js';
 import { englishActivities, englishArticles, englishReferences } from './content-en.js';
+import { courses } from '../content/courses.js';
 
 // Indonesian source text is the key. Keep translations as plain text, never HTML.
 // Entries cover text nodes separately so links, <br>, icons, and SVG remain intact.
 export const uiTranslations = {
+  'Coba tebak mana yang lebih besar dampaknya, lalu lihat penjelasan di balik jawabannya.': 'Guess which has a bigger impact, then see the reasoning behind the answer.',
   'Tutup materi': 'Close reading',
   'Contoh rak server di pusat data NERSC.': 'Server racks at the NERSC data center.',
   'Menara pendingin di pusat data NERSC': 'Cooling tower at the NERSC data center',
@@ -318,4 +320,9 @@ references.forEach(item => addFields(item, englishReferences[item.id]));
 // Current campaign copy follows legacy portal overrides and collection fields.
 for (const messages of [narrativeMessages, researchMessages, libraryMessages, campaignMessages, gameMessages, gameContentMessages, accountMessages, androidMessages]) {
   Object.entries(messages).forEach(([source, english]) => translations.set(source, english));
+}
+for (const course of courses) {
+  if (course.titleEn) translations.set(course.title, course.titleEn);
+  if (course.summaryEn) translations.set(course.summary, course.summaryEn);
+  for (const chapter of course.chapters ?? []) translations.set(...chapter.title);
 }

@@ -1,0 +1,37 @@
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--body); }
+[x-cloak] { display: none !important; }
+.education-account { max-width: 35rem !important; }
+.education-account form { display: grid; gap: .65rem; margin-block: 1rem; }
+.education-account input, .education-account button {
+  min-height: 44px;
+  padding: .4rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .6rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.education-account button { cursor: pointer; }
+.education-account button[type="submit"] { background: var(--forest); color: var(--white); }
+.course-shell { max-width: 68rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 3rem) 3rem; }
+.course-shell h1 { margin-block: 1.3rem; max-width: 32ch; color: var(--forest); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+.course-shell h2 { margin-top: 0; color: var(--forest); font-size: clamp(1.3rem, 3vw, 1.75rem); }
+.course-shell a { color: var(--forest); text-underline-offset: .2em; }
+.course-shell :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.course-languages { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.course-access { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.course-languages[hidden], [data-course-language][hidden] { display: none; }
+.course-languages button, .course-activity { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .75rem; border: 1px solid var(--muted); border-radius: .6rem; background: var(--white); color: var(--forest); font: inherit; }
+.course-languages button { cursor: pointer; }
+.course-languages button[aria-pressed="true"] { border-color: var(--forest); background: var(--mint); font-weight: 700; }
+.course-layout { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+.course-layout nav { position: sticky; top: 1rem; }
+.course-layout nav ol { margin-top: .45rem; padding-inline-start: 1.5rem; }
+.course-layout nav a { display: inline-block; padding-block: .3rem; }
+.course-layout article > section { scroll-margin-top: 1rem; max-width: 65ch; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.course-layout article > section + section { margin-top: 1rem; }
+.course-activity { background: var(--forest); color: var(--white) !important; font-weight: 700; }
+@media (max-width: 44rem) {
+  .course-layout { grid-template-columns: minmax(0, 1fr); }
+  .course-layout nav { position: static; }
+}

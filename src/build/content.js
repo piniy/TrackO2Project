@@ -2,6 +2,7 @@ import { activities, formatNumber } from '../content/activities.js';
 import { articles } from '../content/articles.js';
 import { articleImages } from '../content/article-images.js';
 import { references, reviewedDate } from '../content/references.js';
+import { courses, lessonsFor } from '../content/courses.js';
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const iconNames = { arrow: 'arrow-right', 'arrow-down': 'chevron-down', chat: 'message-circle', document: 'file-text', pen: 'pen-line', drop: 'droplet', bolt: 'zap', game: 'gamepad-2', external: 'external-link', refresh: 'rotate-ccw', book: 'book-open', bulb: 'lightbulb', phone: 'smartphone' };
@@ -27,6 +28,17 @@ const articleBody = item => {
 };
 
 export function renderContent(name) {
+  if (name === 'courses') return courses.map(course => `
+    <li x-show="matches('${escape(course.id)}')">
+      <details class="course-entry" :open="query.trim().length > 0">
+        <summary>${escape(course.title)}</summary>
+        <p>${escape(course.summary)}</p>
+        <h3>Pelajaran</h3>
+        <ol>${lessonsFor(course).map(lesson => `
+          <li><a href="${escape(lesson.href)}?from=catalog${lesson.anchor ? '#' + escape(lesson.anchor) : ''}" :href="courseLessonHref('${escape(lesson.href)}', '${escape(lesson.anchor ?? '')}')">${escape(lesson.title)}</a></li>
+        `).join('')}</ol>
+      </details>
+    </li>`).join('');
   if (name === 'article-count') return String(articles.length);
   if (name === 'reference-count') return String(references.length);
   if (name === 'reviewed-date') return `<time datetime="${reviewedDate}">27 Oktober 2026</time>`;

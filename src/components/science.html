@@ -1,0 +1,66 @@
+<div id="ilmiah" class="science-panel">
+<section class="metric-calculator" id="hitung-air" aria-labelledby="judul-air">
+  <div class="page-heading"><h2 id="judul-air">CarbsCulator Air</h2><p>Estimasi konsumsi air dari penggunaan AI.</p></div>
+  <div class="calculator-layout calculator-full">
+  <form id="water-form" class="calculator-form panel">
+  <div class="panel-heading"><h3>Penggunaan AI</h3></div>
+  <label>Metode air
+    <select id="water-method">
+      <option value="published">Referensi Gemini Apps</option>
+      <option value="benchmark">Benchmark EcoLogits</option>
+      <option value="manual">Simulasi dengan energi manual</option>
+    </select>
+  </label>
+  <label>Jumlah permintaan <input name="requests" type="number" min="1" max="1000000" value="1" required></label>
+  <details id="water-advanced" hidden open>
+    <summary>Pengaturan simulasi air</summary>
+    <div class="science-grid">
+      <label>Profil lingkungan <select id="water-profile"></select></label>
+      <fieldset id="water-benchmark" class="science-grid" hidden><legend>Energi dari benchmark</legend><label>Profil model <select name="model"></select></label><label>Token keluaran per permintaan <input name="output" type="number" min="1" max="100000" required></label></fieldset><fieldset id="water-manual" class="science-grid" hidden><legend>Energi manual</legend><label>Energi per permintaan <input id="water-energy" type="number" min="0" step="any" required></label>
+      <label>Satuan <select id="water-unit"><option>Wh</option><option>kWh</option><option>J</option></select></label>
+      <label>Cakupan energi <select id="water-boundary"><option value="it">Perangkat TI</option><option value="facility">Fasilitas, termasuk PUE</option></select></label>
+      </fieldset><label>PUE <input id="water-pue" type="number" min="1" step="any"></label>
+      <label>WUE langsung (L/kWh TI) <input id="water-onsite" type="number" min="0" step="any"></label>
+      <label>WUE tidak langsung (L/kWh listrik) <input id="water-offsite" type="number" min="0" step="any"></label>
+      <label>Lokasi, tahun, dan sumber faktor <input id="water-source" maxlength="250"></label>
+    </div>
+    <p id="water-profile-info"></p>
+    <details>
+      <summary>Hitung WUE dari bauran listrik</summary>
+      <p>Isi bobot listrik dalam satuan yang sama dan intensitas konsumsi air tiap sumber dalam L/kWh. Hasil bauran menggantikan WUE tidak langsung untuk simulasi ini.</p>
+      <div id="water-mix"></div>
+    </details>
+  </details>
+  <p id="water-error" class="form-error" role="alert"></p>
+  <div class="form-actions"><button class="button" type="submit">Hitung air <span aria-hidden="true">→</span></button><button class="button button-quiet" type="reset">Atur ulang</button></div>
+  </form>
+  <section class="result-panel water-result" aria-labelledby="water-result-title">
+  <h3 id="water-result-title">Hasil konsumsi air</h3>
+  <p id="water-result-empty">Isi metode dan jumlah permintaan untuk melihat estimasi.</p>
+  <dl id="hasil-air" class="science-metrics" aria-live="polite" hidden></dl>
+  <figure id="water-share" class="water-share" hidden>
+    <div class="water-ring" aria-hidden="true"></div>
+    <figcaption id="water-share-caption"></figcaption>
+  </figure>
+  <div class="metric-formula">
+    <h4>Rumus air</h4>
+    <p data-formula-method="published">Air pendinginan (mL) = N × 0,26 mL. Air tidak langsung dan total lintas jalur tidak tersedia.</p>
+    <p data-formula-method="benchmark" hidden>Air langsung (mL) = energi TI (Wh) × WUE langsung. Air tidak langsung (mL) = energi fasilitas (Wh) × WUE tidak langsung. Total = air langsung + air tidak langsung.</p>
+    <div id="water-animation" class="math-explorer math-explorer-compact" hidden>
+      <div class="math-surface">
+        <ol id="water-steps" class="water-steps" aria-label="Langkah perhitungan air"></ol>
+        <button id="water-replay" type="button" class="math-play" aria-label="Putar ulang perhitungan air">↻</button>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>Bagaimana konsumsi air dihitung?</summary>
+    <p>Energi fasilitas = energi TI × PUE. Jika energi masukan sudah mencakup fasilitas, energi TI = energi fasilitas ÷ PUE. Faktor yang kosong ditampilkan sebagai N/A. Grafik dan total memerlukan kedua jalur.</p>
+    <p>Scope 1 mencakup konsumsi air di pusat data, terutama pendinginan. Scope 2 mencakup konsumsi air untuk menghasilkan listrik. Scope 3, termasuk produksi perangkat keras, berada di luar cakupan. Konsumsi adalah air yang tidak dikembalikan ke sumber, sedangkan pengambilan air mencakup bagian yang dapat dikembalikan.</p>
+    <p>Water footprint values are scientific estimates based on computational energy consumption, data center efficiency, cooling systems, and electricity water intensity. Actual water consumption may vary depending on infrastructure, geographical location, and operational conditions.</p>
+    <p><a href="https://doi.org/10.1145/3724499">Li et al. (2025)</a> · <a href="https://oecd.ai/en/wonk/how-much-water-does-ai-consume">Ren (2023), OECD.AI</a> · <a href="https://doi.org/10.1016/j.resconrec.2025.108310">Lei et al. (2025)</a> · <a href="https://arxiv.org/html/2508.15734v1">Elsworth et al. (2025)</a></p>
+  </details>
+  </section>
+  </div>
+</section>
+</div>

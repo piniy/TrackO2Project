@@ -1,0 +1,436 @@
+/* TraCkO2 visual polish: bright, tactile surfaces with calm motion. */
+:root {
+  --ui-shadow: 0 18px 45px rgba(16, 63, 53, .10);
+  --ui-shadow-strong: 0 24px 60px rgba(16, 63, 53, .18);
+}
+
+.site-header {
+  background: rgba(248, 250, 248, .88);
+  border-bottom-color: rgba(16, 63, 53, .09);
+  box-shadow: 0 8px 26px rgba(16, 63, 53, .045);
+}
+.brand-mark { transition: transform 420ms cubic-bezier(.2,.8,.2,1), filter 420ms ease; }
+.brand:hover .brand-mark { transform: rotate(-12deg) scale(1.12); filter: drop-shadow(0 5px 8px #579f3f50); }
+.primary-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand-leaf), #b9ef78);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(.16,1,.3,1);
+}
+.primary-nav a:hover::after, .primary-nav a[aria-current]::after { transform: scaleX(1); }
+
+.welcome-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(56vw, 760px);
+  aspect-ratio: 1;
+  right: -12%;
+  top: -24%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(145, 215, 105, .22), rgba(71, 144, 90, .10) 38%, transparent 70%);
+  filter: blur(10px);
+  animation: hero-glow-drift 13s ease-in-out infinite alternate;
+}
+.welcome-copy { animation: copy-arrive 850ms cubic-bezier(.16,1,.3,1) both; }
+.welcome-label {
+  width: fit-content;
+  padding: 9px 14px;
+  border: 1px solid rgba(224, 244, 223, .25);
+  border-radius: 99px;
+  background: rgba(14, 55, 42, .42);
+  box-shadow: inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter: blur(10px);
+}
+.welcome-copy .button { box-shadow: 0 10px 28px rgba(185, 239, 120, .16); }
+.welcome-copy .button-quiet { box-shadow: inset 0 1px rgba(255,255,255,.12); }
+
+.section-heading h2, .home-services .section-heading h2 { position: relative; }
+.section-heading h2::after {
+  content: '';
+  display: block;
+  width: 54px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--brand-leaf), #b9ef78);
+}
+.home-services .section-heading h2::after { margin-inline: auto; }
+.home-service {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(16, 63, 53, .08);
+  background: linear-gradient(155deg, #fff 10%, #f5f8f3 100%);
+  box-shadow: 0 7px 20px rgba(16, 63, 53, .04);
+  transition: transform 380ms cubic-bezier(.16,1,.3,1), box-shadow 380ms ease, border-color 300ms ease;
+}
+.home-service::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  aspect-ratio: 1;
+  top: -52px;
+  right: -45px;
+  border-radius: 50%;
+  background: rgba(185, 239, 120, .2);
+  transition: transform 450ms ease;
+}
+.home-service h3 { position: relative; }
+.home-service-art { position: relative; z-index: 1; }
+.home-service:focus-visible { outline-offset: 3px; }
+.mission-preview {
+  position: relative;
+  background: linear-gradient(118deg, #edf5e8 0%, #e6f0e4 55%, #dcebdc 100%);
+  box-shadow: 0 14px 40px rgba(16,63,53,.07);
+  transition: transform 380ms cubic-bezier(.16,1,.3,1), box-shadow 380ms ease, border-color 300ms ease;
+}
+.mission-preview::after {
+  content: '';
+  position: absolute;
+  width: 290px;
+  aspect-ratio: 1;
+  right: -105px;
+  top: -185px;
+  border: 1px solid rgba(57, 123, 45, .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(57,123,45,.035), 0 0 0 58px rgba(57,123,45,.025);
+  pointer-events: none;
+}
+.mission-preview-copy, .mission-preview-games { position: relative; z-index: 1; }
+.mission-mini-game {
+  border: 1px solid rgba(16, 63, 53, .09);
+  border-radius: 18px;
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 10px 24px rgba(16,63,53,.06);
+  transition: transform 360ms cubic-bezier(.16,1,.3,1), box-shadow 360ms ease;
+}
+.mission-mini-game:nth-child(2) { transition-delay: 50ms; }
+.mission-mini-game:nth-child(3) { transition-delay: 100ms; }
+.education-preview-concept, .resource-card {
+  border: 1px solid rgba(16,63,53,.07);
+  box-shadow: 0 10px 26px rgba(16,63,53,.055);
+  transition: transform 360ms cubic-bezier(.16,1,.3,1), box-shadow 360ms ease;
+}
+.about-project { border-radius: 26px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-service:hover, .home-service:focus-visible { transform: translateY(-7px); border-color: rgba(87,159,63,.28); box-shadow: var(--ui-shadow); }
+  .home-service:hover::before { transform: scale(1.7); }
+  .mission-preview:hover { transform: translateY(-5px); box-shadow: var(--ui-shadow-strong); }
+  .mission-preview:hover .mission-mini-game:nth-child(1) { transform: translateY(-5px) rotate(-1deg); }
+  .mission-preview:hover .mission-mini-game:nth-child(2) { transform: translateY(-10px); }
+  .mission-preview:hover .mission-mini-game:nth-child(3) { transform: translateY(-5px) rotate(1deg); }
+  .education-preview-concept:hover, .resource-card:hover { transform: translateY(-6px); box-shadow: var(--ui-shadow); }
+}
+@keyframes hero-glow-drift { from { transform: translate3d(-2%, 0, 0) scale(.92); } to { transform: translate3d(3%, 6%, 0) scale(1.08); } }
+@keyframes copy-arrive { from { opacity: .35; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 960px) {
+  .primary-nav a::after { bottom: 7px; }
+}
+@media (max-width: 720px) {
+  .welcome-label { margin-inline: auto; }
+  .welcome-hero::after { width: 95vw; right: -32%; top: -7%; opacity: .72; }
+  .home-service { border-radius: 18px; }
+  .mission-mini-game { border-radius: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-hero::after, .welcome-copy { animation: none; }
+  .brand-mark, .primary-nav a::after, .home-service, .home-service::before,
+  .mission-preview, .mission-mini-game, .education-preview-concept, .resource-card { transition: none; }
+}
+
+/* A little more depth across the landing page, with motion kept lightweight. */
+.welcome-photo { animation: welcome-photo-settle 18s ease-out both; }
+.welcome-copy h1 { animation: brand-arrive 700ms 120ms cubic-bezier(.16,1,.3,1) both; }
+.home-service { border-radius: 24px; }
+.home-service-art img { transition: transform 500ms cubic-bezier(.16,1,.3,1); }
+.home-service h3 { letter-spacing: -.025em; }
+.team-profile-image { box-shadow: 0 14px 32px #103f3512; transition: border-radius 400ms ease, box-shadow 400ms ease; }
+.team-profile-image img { transition: transform 650ms cubic-bezier(.16,1,.3,1); }
+.team-card.is-active .team-profile-image { box-shadow: 0 20px 44px #103f3528; }
+.team-card.is-active .team-profile-image img { transform: scale(calc(var(--portrait-scale, 1) * 1.035)); }
+.team-profile-label { transition: color 250ms ease, transform 300ms cubic-bezier(.16,1,.3,1); }
+.team-card.is-active .team-profile-label { transform: translateY(2px); }
+.home-calculator, .home-games { position: relative; }
+.home-calculator .calculator-panel, .home-calculator .calculator-trial, .home-games .game-preview { border-radius: 24px; box-shadow: 0 14px 36px #103f350d; }
+.education-preview-concept { border-radius: 22px; }
+@media (hover: hover) and (pointer: fine) {
+  .home-service:hover .home-service-art img { transform: translateY(-5px) rotate(-3deg) scale(1.06); }
+  .team-card:hover .team-profile-image img { transform: scale(calc(var(--portrait-scale, 1) * 1.04)); }
+  .team-card:hover .team-profile-label { color: #579f3f; }
+}
+@keyframes welcome-photo-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+@keyframes brand-arrive { from { opacity: .25; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-photo, .welcome-copy h1 { animation: none; }
+  .home-service-art img, .team-profile-image, .team-profile-image img, .team-profile-label { transition: none; }
+}
+
+/* Clear interaction feedback for keyboard, touch, and pointer users. */
+:where(.home-service, .team-card, .mission-mini-game, .education-preview-concept, .resource-card, .ed-bar-row, .ed-study-switch button) { -webkit-tap-highlight-color: transparent; }
+:where(.home-service, .team-card, .mission-mini-game, .education-preview-concept, .resource-card, .ed-bar-row, .ed-study-switch button):focus-visible { outline: 3px solid #79b75d; outline-offset: 4px; }
+.team-card .team-profile-image { outline: 2px solid transparent; outline-offset: 4px; transition: outline-color 250ms ease, box-shadow 350ms ease, border-radius 400ms ease; }
+.team-card.is-active .team-profile-image { outline-color: #79b75d; }
+.team-card:active .team-profile-image { transform: scale(.985); }
+.ed-bar-row { transition: transform 240ms ease, background-color 240ms ease; }
+.ed-bar-row:hover, .ed-bar-row[aria-pressed='true'] { background-color: #f1f7ed; }
+.ed-bar-row:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) {
+  .team-card .team-profile-image, .ed-bar-row { transition: none; }
+  .team-card:active .team-profile-image, .ed-bar-row:active { transform: none; }
+}
+
+/* A more energetic, responsive finish shared across the site. */
+:root {
+  --ui-shadow: 0 18px 42px rgba(27, 75, 52, .14);
+  --ui-shadow-strong: 0 24px 56px rgba(27, 75, 52, .2);
+}
+body {
+  background-image:
+    radial-gradient(ellipse at 8% 18%, rgba(204, 232, 157, .20), transparent 26rem),
+    radial-gradient(ellipse at 94% 45%, rgba(167, 222, 218, .16), transparent 29rem);
+  background-attachment: fixed;
+}
+.site-header { transition: box-shadow 240ms ease, background-color 240ms ease; }
+.brand { transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.brand:hover { transform: translateY(-1px); }
+.header-cta, .button { position: relative; isolation: isolate; overflow: hidden; }
+.header-cta::after, .button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.3) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(.16,1,.3,1);
+}
+.header-cta:hover::after, .button:hover::after { transform: translateX(130%); }
+.section { position: relative; }
+.section-heading h2::after { width: 66px; transition: width 380ms cubic-bezier(.16,1,.3,1); }
+.section-heading:hover h2::after { width: 112px; }
+.home-service, .resource-card, .reference-card, .learning-article, .game-panel,
+.education-preview-concept, .team-profile-card, .calculator-panel, .about-project {
+  transition: transform 420ms cubic-bezier(.16,1,.3,1), box-shadow 420ms ease, border-color 320ms ease, background-color 320ms ease;
+}
+.home-service, .resource-card, .reference-card, .learning-article, .game-panel,
+.education-preview-concept, .team-profile-card, .calculator-panel {
+  box-shadow: 0 8px 24px rgba(27,75,52,.055);
+}
+.filter-tabs button[aria-pressed='true'], .result-tabs button[aria-pressed='true'],
+.ed-metric-switch button[aria-pressed='true'] { box-shadow: 0 5px 14px rgba(27,75,52,.14); }
+.welcome-copy .button { box-shadow: 0 10px 28px rgba(185,239,120,.22); }
+.welcome-copy .button:hover { box-shadow: 0 14px 34px rgba(185,239,120,.32); }
+.welcome-caption { animation: caption-arrive 800ms 420ms both; }
+.welcome-caption .icon { animation: caption-bob 1.8s ease-in-out infinite; }
+.simulation-status-dot { box-shadow: 0 0 0 0 rgba(102,179,100,.55); animation: status-pulse 2.2s ease-out infinite; }
+@keyframes caption-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes caption-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgba(102,179,100,.5); } 70% { box-shadow: 0 0 0 8px rgba(102,179,100,0); } 100% { box-shadow: 0 0 0 0 rgba(102,179,100,0); } }
+@media (hover: hover) and (pointer: fine) {
+  .home-service:hover, .resource-card:hover, .reference-card:hover, .learning-article:hover,
+  .game-panel:hover, .education-preview-concept:hover, .team-profile-card:hover, .calculator-panel:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--ui-shadow);
+    border-color: rgba(92,139,66,.24);
+  }
+}
+@media (max-width: 720px) {
+  body { background-attachment: scroll; }
+  .section-heading h2::after { width: 46px; }
+  .section-heading:hover h2::after { width: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .brand, .header-cta::after, .button::after, .section-heading h2::after,
+  .home-service, .resource-card, .reference-card, .learning-article, .game-panel,
+  .education-preview-concept, .team-profile-card, .calculator-panel, .welcome-caption,
+  .welcome-caption .icon, .simulation-status-dot { animation: none !important; transition: none !important; }
+}
+
+/* A calmer, more editorial visual system: warm stock, ink, and leaf green. */
+:root {
+  --brand-leaf: #66864c;
+  --forest: #173e32;
+  --forest-hover: #285643;
+  --green: #52753e;
+  --lime: #d4df9a;
+  --mint: #e9ecdd;
+  --water: #e5ecec;
+  --paper: #f4f1e8;
+  --surface-soft: #eeece3;
+  --ink: #26342e;
+  --muted: #697168;
+  --line: #e1ddd2;
+  --white: #fffdf8;
+  --orange: #f0e8d8;
+  --purple: #eee9df;
+  --focus: #547947;
+  --radius: 16px;
+  --shadow: 0 8px 22px rgba(45, 53, 40, .065);
+  --ui-shadow: 0 10px 26px rgba(45, 53, 40, .10);
+  --ui-shadow-strong: 0 16px 34px rgba(45, 53, 40, .13);
+}
+
+body { background-color: var(--paper); color: var(--ink); }
+.site-header {
+  background: rgba(248, 246, 239, .96);
+  border-bottom-color: #ded9cd;
+  box-shadow: 0 2px 8px rgba(45, 53, 40, .035);
+  backdrop-filter: blur(12px);
+}
+.primary-nav a::after { height: 2px; border-radius: 0; background: var(--brand-leaf); }
+.header-cta, .button { border-radius: 8px; box-shadow: none !important; }
+.language-switch button[aria-pressed='true'] { background: var(--forest); }
+
+/* Major headings get a little editorial contrast; body copy stays familiar. */
+:is(.section-heading h2, .page-heading h1, .play-intro h1, .simulation-heading h2, .mission-heading h1, .about-project h2, .path-layout h2) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.section-heading h2::after {
+  width: 32px;
+  height: 2px;
+  margin-top: 11px;
+  border-radius: 0;
+  background: var(--brand-leaf);
+}
+.home-services .section-heading h2::after { margin-inline: auto; }
+.eyebrow, .simulation-eyebrow { letter-spacing: .12em; color: #61794d; }
+
+/* Give each section a distinct surface instead of repeating floating cards. */
+.home-service {
+  border: 1px solid #e3dfd3;
+  border-radius: 15px;
+  background: #fffdf8;
+  box-shadow: 0 2px 0 #e7e2d8;
+}
+.home-service::before { opacity: .45; background: #dce4c0; }
+.mission-preview {
+  border: 1px solid #d8ddca;
+  border-radius: 19px;
+  background: #e9ecdf;
+  box-shadow: none;
+}
+.mission-preview::after { display: none; }
+.mission-mini-game {
+  border: 1px solid #dce1d4;
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: none;
+}
+.resource-card, .education-preview-concept {
+  border-color: #e3dfd3;
+  border-radius: 16px;
+  box-shadow: 0 2px 0 #e7e2d8;
+}
+.carbon-card { background: #e9ecdf; }
+.water-card { background: #e6eded; }
+.energy-card { background: #f0e8d8; }
+.team-card, .play-game, .play-session, .panel, .calculator-panel, .calculator-trial {
+  border-color: #e1ddd2;
+  border-radius: 15px;
+  box-shadow: 0 2px 0 #e7e2d8;
+}
+.team-card.is-active { border-color: #8b9a68; }
+.team-card .team-profile-image { box-shadow: 0 8px 18px rgba(45, 53, 40, .10); }
+
+/* Keep the photo-led opening expressive without the large synthetic glow. */
+.welcome-hero::after { opacity: .18; filter: blur(18px); }
+.welcome-copy h1 { color: #84aa5a; text-shadow: 0 2px 18px rgba(10, 28, 21, .18); }
+.welcome-copy h1 > span { color: #d4df9a; }
+.welcome-question .welcome-highlight {
+  color: #fffdf8;
+  background: linear-gradient(transparent 78%, #849760 78% 94%, transparent 94%);
+  padding: 0 .02em;
+  border-radius: 0;
+}
+.welcome-copy .button { border-color: #d4df9a; background: #d4df9a; color: #20392e; }
+.welcome-copy .button:hover { border-color: #e0e7b7; background: #e0e7b7; }
+
+/* A more tactile simulation board with results arranged like a field note. */
+.footprint-simulation {
+  border-color: #d9ddcf;
+  border-radius: 20px;
+  background: #eceee3;
+  box-shadow: none;
+}
+.simulation-board { border-color: #d9ddcf; border-radius: 14px; background: #fffdf8; }
+.simulation-controls { background: #fffdf8; }
+.simulation-world-caption { border-color: #f4f1e8; border-radius: 7px; box-shadow: none; }
+.simulation-status { border-color: #d9ddcf; border-radius: 7px; box-shadow: none; }
+.simulation-status-dot { animation-duration: 3.2s; }
+.simulation-results { gap: 16px; }
+.simulation-result-lead, .simulation-meter, .simulation-score {
+  border: 0;
+  border-top: 1px solid #d5d9ca;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.simulation-result-lead { border-top-color: #7b8e5a; }
+.simulation-result-lead > strong { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 500; }
+.simulation-meter-icon { border-radius: 6px; background: #e9ecdf; }
+.simulation-meter { color: #626c61; }
+.simulation-score strong { color: #547441; }
+.play-page .simulation-run { border-radius: 8px; box-shadow: none; }
+.simulation-reset { color: #61794d; }
+.play-game-simulation { border-radius: 15px; background: #fffdf8; box-shadow: 0 2px 0 #e7e2d8; }
+.simulation-card-link:focus-visible { outline-offset: -4px; border-radius: 15px; }
+
+/* Motion is selective: small lifts and ink-like highlights instead of constant bounce. */
+@media (hover: hover) and (pointer: fine) {
+  .home-service:hover, .home-service:focus-visible { transform: translateY(-3px); box-shadow: var(--ui-shadow); }
+  .mission-preview:hover { transform: translateY(-2px); box-shadow: var(--ui-shadow); }
+  .mission-preview:hover .mission-mini-game:nth-child(1) { transform: translateY(-3px); }
+  .mission-preview:hover .mission-mini-game:nth-child(2) { transform: translateY(-5px); }
+  .mission-preview:hover .mission-mini-game:nth-child(3) { transform: translateY(-3px); }
+  .education-preview-concept:hover, .resource-card:hover { transform: translateY(-3px); box-shadow: var(--ui-shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-hero::after, .simulation-status-dot { animation: none; }
+}
+
+/* Playful color accents and lively interactions, without turning every panel into a gradient. */
+:root {
+  --brand-leaf: #5c8b42;
+  --forest: #164c3d;
+  --lime: #e5f28c;
+  --paper: #f7f4e9;
+  --surface-soft: #edf2df;
+  --water: #e2f3f3;
+  --orange: #fff0d8;
+  --purple: #eee7ff;
+  --ui-shadow: 0 14px 34px rgba(36, 67, 45, .13);
+}
+.section-heading h2::after { background: linear-gradient(90deg, #ffbd59, #ee8f74, #8fcf7a); }
+.home-service:nth-child(4n + 1) { background: #f0f5df; }
+.home-service:nth-child(4n + 2) { background: #e8f4f3; }
+.home-service:nth-child(4n + 3) { background: #fff0dc; }
+.home-service:nth-child(4n) { background: #eee9fb; }
+.home-service:nth-child(4n + 1)::before { background: #cbe68a; }
+.home-service:nth-child(4n + 2)::before { background: #a7dfdc; }
+.home-service:nth-child(4n + 3)::before { background: #ffd39b; }
+.home-service:nth-child(4n)::before { background: #c9b9f2; }
+.mission-preview { background: linear-gradient(125deg, #e5f2d5, #def1ef 56%, #f3e9ff); }
+.mission-mini-game:nth-child(1) { background: #fff0d8; }
+.mission-mini-game:nth-child(2) { background: #e6f3ed; }
+.mission-mini-game:nth-child(3) { background: #eee8ff; }
+.team-card.is-active .team-profile-image { outline-color: #f2a94f; }
+.simulation-score strong { color: #bc6b42; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover, .header-cta:hover { transform: translateY(-2px); filter: saturate(1.12); }
+  .team-card:hover { transform: translateY(-4px) rotate(-.5deg); }
+  .home-service:hover { transform: translateY(-5px) rotate(-.35deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .header-cta, .team-card { transition: none; }
+}

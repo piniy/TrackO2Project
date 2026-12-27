@@ -1,12 +1,30 @@
 import { translations } from './catalogue.js';
+import { educationChinese, footprintEnglish } from './education-chinese.js';
+import { chineseCatalogue } from './chinese-catalogue.js';
+import { energyV2Chinese, energyV2English } from './energy-v2-copy.js';
+import { researchChinese, researchEnglish } from './research-copy.js';
+import { editorialChinese, editorialEnglish } from './editorial-copy.js';
+import { courses } from '../content/courses.js';
 
 export const languageKey = 'tracko2-language';
-const supported = locale => locale === 'id' || locale === 'en';
+const supported = locale => ['id', 'en', 'zh-CN'].includes(locale);
 const normalize = text => text.trim().replace(/\s+/g, ' ');
+const english = key => editorialEnglish[key] ?? researchEnglish[key] ?? energyV2English[key] ?? footprintEnglish[key] ?? translations.get(key);
+const courseChinese = new Map();
+for (const course of courses) {
+  if (course.titleZh) courseChinese.set(course.title, course.titleZh);
+  if (course.summaryZh) courseChinese.set(course.summary, course.summaryZh);
+  for (const [id, , zh] of (course.chapters ?? []).map(chapter => chapter.title)) {
+    if (zh) courseChinese.set(id, zh);
+  }
+}
+const hasTranslation = key => Object.hasOwn(editorialChinese, key) || Object.hasOwn(researchChinese, key) || Object.hasOwn(energyV2Chinese, key) || Object.hasOwn(educationChinese, key) || Object.hasOwn(chineseCatalogue, key) || courseChinese.has(key) || english(key) !== undefined;
 
 export function translate(text, locale = 'id', values = {}) {
   const source = String(text ?? '');
-  const translated = locale === 'en' ? (translations.get(normalize(source)) ?? source) : source;
+  const key = normalize(source);
+  const translated = locale === 'zh-CN' ? (editorialChinese[key] ?? researchChinese[key] ?? energyV2Chinese[key] ?? educationChinese[key] ?? chineseCatalogue[key] ?? courseChinese.get(key) ?? english(key) ?? source)
+    : locale === 'en' ? (english(key) ?? source) : source;
   return translated.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? String(values[key]) : match);
 }
 
@@ -21,7 +39,7 @@ export function saveLocale(locale, storage) {
 }
 
 export function formatLocaleNumber(number, digits = 1, locale = 'id') {
-  return new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'id-ID', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(number);
+  return new Intl.NumberFormat(locale === 'zh-CN' ? 'zh-CN' : locale === 'en' ? 'en-US' : 'id-ID', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(number);
 }
 
 // Cache original nodes once. Updating node values preserves Alpine state, SVG,
@@ -34,7 +52,7 @@ export function collectBindings(root) {
     const node = walker.currentNode;
     if (node.parentElement?.closest(ignored)) continue;
     const source = normalize(node.nodeValue);
-    if (!translations.has(source)) continue;
+    if (!hasTranslation(source)) continue;
     const leading = node.nodeValue.match(/^\s*/)[0];
     const trailing = node.nodeValue.match(/\s*$/)[0];
     bindings.push(locale => { node.nodeValue = leading + translate(source, locale) + trailing; });
@@ -43,7 +61,7 @@ export function collectBindings(root) {
     for (const attribute of ['aria-label', 'placeholder', 'title', 'alt', 'content']) {
       if (!element.hasAttribute(attribute) || element.hasAttribute(`:${attribute}`) || element.hasAttribute(`x-bind:${attribute}`)) continue;
       const source = element.getAttribute(attribute);
-      if (translations.has(normalize(source))) bindings.push(locale => element.setAttribute(attribute, translate(source, locale)));
+      if (hasTranslation(normalize(source))) bindings.push(locale => element.setAttribute(attribute, translate(source, locale)));
     }
   }
   for (const element of root.querySelectorAll('[data-i18n-number]')) {
@@ -53,19 +71,28 @@ export function collectBindings(root) {
   return locale => { root.documentElement.lang = locale; bindings.forEach(update => update(locale)); };
 }
 
-export function createI18n(root, storage) {
+export function createI18n(root, storage, { allowIndonesian = false } = {}) {
   const apply = collectBindings(root);
-  const locale = readLocale(storage);
+  let locale = readLocale(storage);
+  if (locale === 'id' && !allowIndonesian) {
+    try { locale = storage?.getItem('tracko2-education-language') === 'en' ? 'en' : 'zh-CN'; }
+    catch { locale = 'zh-CN'; }
+  }
   apply(locale);
   return {
-    locale, announcement: '',
+    locale, announcement: '', allowIndonesian,
     t(text, values) { return translate(text, this.locale, values); },
     setLocale(value) {
-      if (!supported(value) || value === this.locale) return;
+      if (!supported(value) || (value === 'id' && !allowIndonesian) || value === this.locale) return;
       this.locale = value;
       saveLocale(value, storage);
       apply(value);
-      this.announcement = this.t('Bahasa diubah ke Bahasa Indonesia.');
+      this.announcement = {
+        id: 'Bahasa diubah ke Bahasa Indonesia.',
+        en: 'Language switched to English.',
+        'zh-CN': '语言已切换为简体中文。',
+      }[value];
+      root.dispatchEvent?.(new Event('tracko2:locale'));
       // Story geometry can change when translated text wraps onto a new line.
       root.defaultView?.requestAnimationFrame(() => root.defaultView.dispatchEvent(new Event('resize')));
     }

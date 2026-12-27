@@ -1,0 +1,32 @@
+<section class="container section education-experiment" id="pilih-alat" x-data="toolDecision" aria-labelledby="tool-decision-title">
+  <h2 id="tool-decision-title">Pilih alat dan periksa jawaban</h2>
+  <p>Ringkas catatan berikut untuk pengumuman publik.</p>
+  <blockquote class="experiment-panel">
+    Pertemuan klub Jumat pukul 15.00. Ruang menunggu konfirmasi. Catatan internal berisi nama dan nomor kontak pengurus.
+  </blockquote>
+  <fieldset class="experiment-reason" x-cloak>
+    <legend>Pilih cara merangkum</legend>
+    <div class="experiment-actions">
+      <button class="button button-quiet" type="button" :aria-pressed="tool === 'manual'" @click="chooseTool('manual')">Ringkas sendiri</button>
+      <button class="button button-quiet" type="button" :aria-pressed="tool === 'ai'" @click="chooseTool('ai')">Pakai AI</button>
+      <button class="button button-quiet" type="button" :aria-pressed="tool === 'calculator'" @click="chooseTool('calculator')">Pakai kalkulator</button>
+    </div>
+  </fieldset>
+  <fieldset class="experiment-reason" x-show="tool === 'ai'" x-cloak>
+    <legend>Bagian mana yang boleh dibagikan?</legend>
+    <div class="experiment-actions">
+      <button class="button button-quiet" type="button" :aria-pressed="privacy === 'include'" @click="choosePrivacy('include')">Sertakan semua catatan</button>
+      <button class="button button-quiet" type="button" :aria-pressed="privacy === 'omit'" @click="choosePrivacy('omit')">Ambil jadwal dan status ruang saja</button>
+    </div>
+  </fieldset>
+  <fieldset class="experiment-reason" x-show="canReview" x-cloak>
+    <legend>Periksa draf pengumuman</legend>
+    <p>Pertemuan klub Jumat pukul 15.00 di aula.</p>
+    <div class="experiment-actions">
+      <button class="button button-quiet" type="button" :aria-pressed="claim === 'keep'" @click="reviewClaim('keep')">Pakai draf ini</button>
+      <button class="button button-quiet" type="button" :aria-pressed="claim === 'correct'" @click="reviewClaim('correct')">Ubah menjadi “ruang menunggu konfirmasi”</button>
+    </div>
+  </fieldset>
+  <p role="status" x-text="$t(message)"></p>
+  <noscript><p>Aktifkan JavaScript untuk mencoba tugas.</p></noscript>
+</section>

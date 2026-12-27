@@ -8,7 +8,7 @@ const sample = { chat: 10, summary: 3, longText: 1, image: 2 };
 const searchFor = counts => new URL(buildCalculatorUrl(counts), 'http://localhost/').search;
 
 test('Home trial handoff retains every count and recomputes the same result', () => {
-  assert.equal(buildCalculatorUrl(sample), './kalkulator.html?from=home&chat=10&summary=3&longText=1&image=2#hasil');
+  assert.equal(buildCalculatorUrl(sample), './kalkulator-edukasi.html?from=home&chat=10&summary=3&longText=1&image=2#hasil');
   const counts = parseCalculatorHandoff(searchFor(sample));
   assert.deepEqual(counts, sample);
   assert.equal(estimate(counts).total, 13.2);
@@ -44,4 +44,14 @@ test('unrelated tracking or fake totals never alter the transferred counts', () 
   assert.deepEqual(counts, sample);
   assert.equal(estimate(counts).total, 13.2);
   assert.deepEqual(Object.keys(counts), activities.map(item => item.id));
+});
+
+test('course examples recompute both fictional habits from their activity counts', () => {
+  const scenarios = [5, 1].map(image => {
+    const url = new URL(buildCalculatorUrl({ image }, 'course'), 'http://localhost/');
+    assert.equal(url.searchParams.get('from'), 'course');
+    return estimate(parseCalculatorHandoff(url.search)).total;
+  });
+  assert.deepEqual(scenarios, [22.5, 4.5]);
+  assert.equal(scenarios[0] - scenarios[1], 18);
 });
