@@ -2,20 +2,59 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="description" content="Pelajari proses di balik AI, jelajahi grafik riset Luccioni, dan pahami data konsumsi air model AI."><title>Edukasi — TraCkO2</title><script type="module" src="/src/pages/edukasi.js"></script></head>
 <body data-page="education" class="education-page"><!-- site:icons --><!-- site:header --><main id="main">
 
-<section class="education-intro section container" x-data="{}" aria-labelledby="education-heading">
+<section class="education-intro section container" x-data="educationEntry" @pageshow.window="refresh()" @storage.window="refresh()" @online.window="refresh()" aria-labelledby="education-heading">
   <div class="education-intro-copy">
-    <span class="eyebrow">Belajar dengan rasa ingin tahu</span>
-    <h1 id="education-heading">Edukasi</h1>
-    <p class="education-tagline">Pakai AI, Pahami Jejaknya.</p>
-    <p class="education-intro-description">AI terasa cepat dan sederhana di layar. Di baliknya, ada server, listrik, dan sistem pendingin. Mari lihat apa yang sudah diketahui peneliti.</p>
-    <a class="button" href="#jejak-ai">Mulai menjelajah <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+    <h1 id="education-heading">Pakai AI, pahami jejaknya.</h1>
+    <p class="education-intro-description">Belajar menyusun prompt dan mencoba simulasi energi, air, serta emisi.</p>
+    <div class="education-start-actions">
+      <a class="button" href="./susun-prompt.html" :href="lessonHref" x-text="resume ? $t('Lanjutkan belajar') + ' · ' + $t(resume.title) : $t('Mulai belajar')">Mulai belajar</a>
+      <a class="button button-quiet" href="#course">Lihat semua course</a>
+    </div>
+    <div class="education-start-actions" x-show="account" x-cloak>
+      <button class="button button-quiet" type="button" x-show="canImport" @click="importGuest()">Impor posisi baca tamu</button>
+      <template x-if="account">
+        <div>
+          <p role="status" x-show="account.status === 'offline'">Sinkronisasi belum tersedia. Posisi di perangkat akan dicoba lagi.</p>
+          <div x-show="account.status === 'conflict'">
+            <p role="status">Ada dua posisi baca berbeda. Pilih posisi yang ingin dipakai.</p>
+            <button class="button button-quiet" type="button" @click="account.keepLocal()">Pakai posisi perangkat ini</button>
+            <button class="button button-quiet" type="button" @click="account.keepServer()">Pakai posisi akun</button>
+          </div>
+        </div>
+      </template>
+    </div>
+    <nav class="education-resource-links" aria-label="Jelajahi Edukasi">
+      <a href="#jejak-ai">Perjalanan prompt</a>
+      <a href="#pahami">Energi, air, dan emisi</a>
+      <a href="#eksperimen-energi">Eksperimen energi</a>
+      <a href="#eksperimen-karbon-air">Eksperimen karbon dan air</a>
+      <a href="#reading-title">Materi lanjutan</a>
+      <a href="./referensi.html">Referensi</a>
+      <a href="./akses-akun.html">Akun belajar</a>
+    </nav>
+  </div>
+</section>
+<section id="course" class="container section education-catalog" x-data="library('courses')" aria-labelledby="course-title">
+  <h2 id="course-title">Katalog course</h2>
+  <label class="course-search" x-cloak>
+    <span>Cari course atau pelajaran</span>
+    <input type="search" x-model="query">
+  </label>
+  <ul class="course-results"><!-- site:courses --></ul>
+  <div x-show="visibleCount === 0" x-cloak>
+    <p role="status">Tidak ada course yang cocok.</p>
+    <button class="button button-quiet" type="button" @click="clear(); $nextTick(() => $root.querySelector('input').focus())">Hapus pencarian</button>
   </div>
 </section>
 <!-- site:journey -->
+<!-- site:request-sequence -->
 <section class="education-understand" id="pahami" aria-labelledby="pahami-heading">
   <!-- site:education-principles -->
   <!-- site:education -->
 </section>
+<!-- site:energy-experiment -->
+<!-- site:environment-experiment -->
+<!-- site:tool-decision -->
 <section class="container education-knowledge" id="pilih" aria-labelledby="pilih-heading">
   <div class="education-knowledge-copy"><h2 id="pilih-heading">Yuk, uji pemahamanmu.</h2><p>Sekarang kamu sudah mengenal hubungan AI dengan listrik, emisi, dan air. Uji pemahamanmu lewat tiga game: bandingkan energi, pilih cara yang sesuai, dan tebak estimasi air.</p><a class="button" href="./game.html">Yuk, mainkan tantangannya <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
   <img class="education-knowledge-art" src="/assets/images/services/puzzle.webp" alt="" width="320" height="320" loading="lazy" decoding="async">

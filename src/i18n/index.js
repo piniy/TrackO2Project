@@ -4,17 +4,26 @@ import { chineseCatalogue } from './chinese-catalogue.js';
 import { energyV2Chinese, energyV2English } from './energy-v2-copy.js';
 import { researchChinese, researchEnglish } from './research-copy.js';
 import { editorialChinese, editorialEnglish } from './editorial-copy.js';
+import { courses } from '../content/courses.js';
 
 export const languageKey = 'tracko2-language';
 const supported = locale => ['id', 'en', 'zh-CN'].includes(locale);
 const normalize = text => text.trim().replace(/\s+/g, ' ');
 const english = key => editorialEnglish[key] ?? researchEnglish[key] ?? energyV2English[key] ?? footprintEnglish[key] ?? translations.get(key);
-const hasTranslation = key => Object.hasOwn(editorialChinese, key) || Object.hasOwn(researchChinese, key) || Object.hasOwn(energyV2Chinese, key) || Object.hasOwn(educationChinese, key) || Object.hasOwn(chineseCatalogue, key) || english(key) !== undefined;
+const courseChinese = new Map();
+for (const course of courses) {
+  if (course.titleZh) courseChinese.set(course.title, course.titleZh);
+  if (course.summaryZh) courseChinese.set(course.summary, course.summaryZh);
+  for (const [id, , zh] of (course.chapters ?? []).map(chapter => chapter.title)) {
+    if (zh) courseChinese.set(id, zh);
+  }
+}
+const hasTranslation = key => Object.hasOwn(editorialChinese, key) || Object.hasOwn(researchChinese, key) || Object.hasOwn(energyV2Chinese, key) || Object.hasOwn(educationChinese, key) || Object.hasOwn(chineseCatalogue, key) || courseChinese.has(key) || english(key) !== undefined;
 
 export function translate(text, locale = 'id', values = {}) {
   const source = String(text ?? '');
   const key = normalize(source);
-  const translated = locale === 'zh-CN' ? (editorialChinese[key] ?? researchChinese[key] ?? energyV2Chinese[key] ?? educationChinese[key] ?? chineseCatalogue[key] ?? english(key) ?? source)
+  const translated = locale === 'zh-CN' ? (editorialChinese[key] ?? researchChinese[key] ?? energyV2Chinese[key] ?? educationChinese[key] ?? chineseCatalogue[key] ?? courseChinese.get(key) ?? english(key) ?? source)
     : locale === 'en' ? (english(key) ?? source) : source;
   return translated.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? String(values[key]) : match);
 }
@@ -62,23 +71,27 @@ export function collectBindings(root) {
   return locale => { root.documentElement.lang = locale; bindings.forEach(update => update(locale)); };
 }
 
-export function createI18n(root, storage) {
+export function createI18n(root, storage, { allowIndonesian = false } = {}) {
   const apply = collectBindings(root);
   let locale = readLocale(storage);
-  if (locale === 'id') {
+  if (locale === 'id' && !allowIndonesian) {
     try { locale = storage?.getItem('tracko2-education-language') === 'en' ? 'en' : 'zh-CN'; }
     catch { locale = 'zh-CN'; }
   }
   apply(locale);
   return {
-    locale, announcement: '',
+    locale, announcement: '', allowIndonesian,
     t(text, values) { return translate(text, this.locale, values); },
     setLocale(value) {
-      if (!['zh-CN', 'en'].includes(value) || value === this.locale) return;
+      if (!supported(value) || (value === 'id' && !allowIndonesian) || value === this.locale) return;
       this.locale = value;
       saveLocale(value, storage);
       apply(value);
-      this.announcement = value === 'zh-CN' ? '语言已切换为简体中文。' : this.t('Bahasa diubah ke Bahasa Indonesia.');
+      this.announcement = {
+        id: 'Bahasa diubah ke Bahasa Indonesia.',
+        en: 'Language switched to English.',
+        'zh-CN': '语言已切换为简体中文。',
+      }[value];
       root.dispatchEvent?.(new Event('tracko2:locale'));
       // Story geometry can change when translated text wraps onto a new line.
       root.defaultView?.requestAnimationFrame(() => root.defaultView.dispatchEvent(new Event('resize')));

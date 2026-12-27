@@ -2,10 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { articles } from '../src/content/articles.js';
+import { courses } from '../src/content/courses.js';
 import { references, reviewedDate } from '../src/content/references.js';
 import { englishArticles, englishReferences } from '../src/i18n/content-en.js';
 import { renderContent, sourceMetadataLabels } from '../src/build/content.js';
 import learningGame from '../src/features/game.js';
+import library from '../src/features/library.js';
+
+test('the course catalogue finds the available lesson in Indonesian and English', () => {
+  const catalogue = library('courses');
+  catalogue.$store = { i18n: { locale: 'id' } };
+  catalogue.query = '  MEMINTA hasil  ';
+  assert.equal(catalogue.visibleCount, 1);
+  catalogue.$store.i18n.locale = 'en';
+  catalogue.query = 'Build a prompt';
+  assert.equal(catalogue.visibleCount, 1);
+  catalogue.query = 'missing course';
+  assert.equal(catalogue.visibleCount, 0);
+  catalogue.clear();
+  assert.equal(catalogue.visibleCount, courses.length);
+  assert.match(renderContent('courses'), /href="\.\/susun-prompt\.html\?from=catalog"/);
+});
 
 test('readings retain the selected learning topics and their translated sources', () => {
   const ids = articles.map(item => item.id);

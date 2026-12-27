@@ -1,0 +1,34 @@
+<section class="container section education-experiment" id="eksperimen-energi" x-data="energyExperiment" aria-labelledby="energy-experiment-title">
+  <h2 id="energy-experiment-title">Bandingkan energi dua tugas AI</h2>
+  <p>Pada awal percobaan, masing-masing tugas dijalankan 1.000 kali. Tugas mana yang kamu perkirakan memakai lebih banyak energi?</p>
+  <div class="experiment-actions" role="group" aria-label="Prediksi energi" x-cloak>
+    <button class="button button-quiet" type="button" :aria-pressed="prediction === 'summary'" @click="predict('summary')">Meringkas teks</button>
+    <button class="button button-quiet" type="button" :aria-pressed="prediction === 'image'" @click="predict('image')">Membuat gambar</button>
+  </div>
+  <noscript><p>Aktifkan JavaScript untuk mencoba perbandingan.</p></noscript>
+  <div class="experiment-panel" x-show="prediction" x-cloak>
+    <p x-text="prediction === 'image' ? $t('Prediksi awal cocok dengan rerata studi.') : $t('Pada 1.000 inferensi per tugas, pembuatan gambar memakai lebih banyak energi.')"></p>
+    <label class="experiment-field">
+      <span>Jumlah gambar (1–1.000)</span>
+      <input type="number" min="1" max="1000" step="1" inputmode="numeric" :value="imageCount" @input="changeCount($event.target.value)">
+    </label>
+    <p role="status" x-show="!validCount">Masukkan jumlah gambar berupa bilangan bulat antara 1 dan 1.000.</p>
+    <template x-if="comparison">
+      <dl class="experiment-results" aria-live="polite">
+        <div><dt>1.000 ringkasan</dt><dd x-text="formatWh(comparison.summaryWh)"></dd></div>
+        <div><dt>Membuat gambar</dt><dd x-text="formatWh(comparison.imageWh)"></dd></div>
+        <div><dt>Selisih energi</dt><dd x-text="formatWh(comparison.differenceWh)"></dd></div>
+      </dl>
+    </template>
+    <fieldset class="experiment-reason" x-show="comparison && Number(imageCount) !== 1000">
+      <legend>Mengapa energi pembuatan gambar berubah?</legend>
+      <div class="experiment-actions">
+        <button class="button button-quiet" type="button" @click="explain('count')">Jumlah gambar berubah</button>
+        <button class="button button-quiet" type="button" @click="explain('factor')">Energi per gambar berubah</button>
+      </div>
+      <p role="status" x-text="explanation === 'correct' ? $t('Benar. Jumlah berubah, sementara rerata energi per gambar tetap.') : explanation === 'retry' ? $t('Periksa variabel yang kamu ubah. Rerata energi per gambar tetap.') : ''"></p>
+    </fieldset>
+  </div>
+  <p>Simulasi mengalikan jumlah inferensi dengan rerata energi per inferensi dari Tabel 2. Rerata berasal dari model dan perangkat studi.</p>
+  <a href="https://arxiv.org/html/2311.16863v3" :href="source">Luccioni dkk. (2024), Tabel 2</a>
+</section>

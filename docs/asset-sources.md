@@ -1,5 +1,14 @@
 # Asset sources
 
+## Panduan aset baru
+
+1. Cek aset TraCkO₂ yang sudah berizin. Untuk ikon kontrol, pilih SVG resmi dari [Lucide](https://lucide.dev/icons/) dan simpan lokal bersama [lisensinya](../public/assets/icons/LICENSE.txt). Gunakan satu ikon per fungsi dan pertahankan nama aksesibel pada tombol ikon.
+2. Untuk foto dan ilustrasi baru, cari halaman sumber asli. Gunakan [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia/en) untuk dokumentasi infrastruktur, [Pexels](https://www.pexels.com/license/) atau koleksi gratis [Unsplash](https://unsplash.com/license) untuk foto kontekstual, dan [unDraw](https://undraw.co/license) sebagai pilihan ilustrasi dekoratif. Cek izin penggunaan, perubahan dan atribusi pada aset yang dipilih.
+3. Catat nama berkas lokal, URL halaman sumber, pembuat, lisensi, perubahan dan halaman pemakai di dokumen ini atau manifest kredit terdekat. Simpan versi lokal yang dioptimalkan saat lisensinya mengizinkan. Sertakan atribusi pada tampilan jika diwajibkan, serta alt yang sesuai fungsi gambar. Pakai alt kosong untuk dekorasi murni.
+4. Jika tidak menemukan aset yang bagus, relevan, dan berizin setelah mencari, boleh gunakan image generation untuk dekorasi. Catat asalnya dalam inventaris. Gunakan foto, tangkapan, atau visualisasi data asli untuk dokumentasi produk, orang tim, dan bukti riset.
+
+Contoh aset yang relevan dan sudah tercatat di repo ialah [rak server NERSC](https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg) untuk komputasi, [menara pendingin NERSC](https://commons.wikimedia.org/wiki/File:Marley_cooling_tower_at_NERSC_%281%29.jpg) untuk pendinginan, dan [menara transmisi](https://commons.wikimedia.org/wiki/File:Electricity_pylon_File_002.jpg) untuk suplai listrik. Gunakan foto tersebut sebagai ilustrasi konsep dan jelaskan lokasi asli saat relevan.
+
 ## Team portraits — 29 October 2026
 
 - `public/assets/images/rafi.jpg`: user-supplied `IMG-20261028-WA0029.jpg`, selected as the replacement for Rafi's team profile.

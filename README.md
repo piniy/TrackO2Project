@@ -2,6 +2,8 @@
 
 Website edukasi bilingual Indonesia/Inggris tentang jejak lingkungan AI. Struktur beranda: Home, Layanan, Edukasi, CarbsCulator, Games, dan About Team. Tampilan utama, palet warna, dan animasi scroll sinematik dipertahankan. Hero memakai foto pusat data yang diberikan pengguna, dengan layout dua kolom sebelumnya.
 
+Untuk pengembangan kampanye Edukasi, mulai dari [panduan proyek](AGENTS.md) dan [status terkini](PROGRESS.md). [Rancangan course](docs/education/PRODUCT.md) menjelaskan arah pengembangan berikutnya. Daftar halaman di bawah menjelaskan implementasi yang sudah ada.
+
 ## Menjalankan dan memeriksa
 
 Gunakan Node.js 22.12 atau lebih baru. Dari folder proyek:
@@ -15,6 +17,8 @@ npm.cmd run preview
 ```
 
 Server pengembangan: http://127.0.0.1:5173/. Pratinjau hasil produksi: http://127.0.0.1:4173/. Sumber HTML menggunakan fragmen yang diproses Vite; untuk hosting statis gunakan isi `dist/` setelah build.
+
+Untuk akun Edukasi di `akses-akun.html`, lihat [konfigurasi Supabase hosted dan Vercel](docs/education/ACCOUNT.md#konfigurasi-dan-verifikasi).
 
 ## Akun dan koneksi Android
 

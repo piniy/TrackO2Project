@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Susun prompt, periksa pilihan, dan coba dua kasus latihan TraCkO₂.">
+  <title>Susun prompt — TraCkO₂</title>
+  <script type="module" src="/src/pages/susun-prompt.js"></script>
+</head>
+<body class="prompt-page" x-data="promptLesson" @pagehide.window="rememberPosition()" @scrollend.window="rememberPosition()">
+  <main id="main" class="prompt-shell">
+    <nav class="prompt-nav" aria-label="Edukasi">
+      <a href="./edukasi.html" :href="backHref" x-text="text(fromCatalog ? copy.catalog : copy.education)">Kembali ke Edukasi</a>
+      <div class="prompt-actions" x-cloak>
+        <button type="button" lang="id" :aria-pressed="locale === 'id'" @click="locale = 'id'">Bahasa Indonesia</button>
+        <button type="button" lang="en" :aria-pressed="locale === 'en'" @click="locale = 'en'">English</button>
+        <button type="button" lang="zh-CN" :aria-pressed="locale === 'zh-CN'" @click="locale = 'zh-CN'">简体中文</button>
+      </div>
+      <div class="prompt-actions" x-cloak>
+        <a href="./akses-akun.html" :href="accountHref('login')" x-text="text(copy.login)">Masuk</a>
+        <a href="./akses-akun.html?mode=register" :href="accountHref('register')" x-text="text(copy.register)">Daftar</a>
+      </div>
+    </nav>
+    <h1 x-text="text(copy.title)">Susun prompt</h1>
+    <p class="prompt-reading" x-text="text(copy.reading)">Sebelum meminta AI membuat pengumuman, tentukan penerima, fakta yang harus tetap ada, informasi yang belum pasti, dan bentuk pesan. Hapus instruksi yang mengulang permintaan yang sama.</p>
+    <noscript><p>Aktifkan JavaScript untuk mengerjakan latihan.</p></noscript>
+    <template x-for="(scenario, caseId) in cases" :key="caseId">
+      <section class="prompt-case" x-data="{ get attempt() { return attempts[caseId] } }" :id="caseId" :aria-labelledby="caseId + '-title'">
+        <h2 :id="caseId + '-title'" x-text="text(scenario.title)"></h2>
+        <blockquote x-text="text(scenario.source)"></blockquote>
+        <p x-text="text(scenario.task)"></p>
+        <p x-show="caseId === 'cleanup'" x-text="text(copy.guidance)"></p>
+        <div class="prompt-columns">
+          <div>
+            <h3 x-text="text(copy.choices)"></h3>
+            <ul class="prompt-choices">
+              <template x-for="(choice, id) in scenario.choices" :key="id">
+                <li><button type="button" :id="caseId + '-choice-' + id" :aria-pressed="attempt.selected.includes(id)" @click="attempt.toggle(id)" x-text="text(choice)"></button></li>
+              </template>
+            </ul>
+          </div>
+          <div class="prompt-preview">
+            <h3 x-text="text(copy.preview)"></h3>
+            <ol>
+              <template x-for="(id, index) in attempt.selected" :key="id">
+                <li>
+                  <span x-text="text(scenario.choices[id])"></span>
+                  <div class="prompt-actions">
+                    <button type="button" :aria-label="actionLabel(copy.up, scenario.choices[id])" :aria-disabled="index === 0" @click="reorder(attempt, id, -1, $el)" x-text="text(copy.up)"></button>
+                    <button type="button" :aria-label="actionLabel(copy.down, scenario.choices[id])" :aria-disabled="index === attempt.selected.length - 1" @click="reorder(attempt, id, 1, $el)" x-text="text(copy.down)"></button>
+                    <button type="button" :aria-label="actionLabel(copy.remove, scenario.choices[id])" @click="attempt.toggle(id); $nextTick(() => document.getElementById(caseId + '-choice-' + id).focus())" x-text="text(copy.remove)"></button>
+                  </div>
+                </li>
+              </template>
+            </ol>
+            <p class="prompt-source"><strong x-text="text(copy.source)"></strong><br><span x-text="text(scenario.source)"></span></p>
+          </div>
+        </div>
+        <div class="prompt-actions">
+          <button type="button" class="prompt-primary" @click="attempt.check()" x-text="text(copy.check)"></button>
+          <button type="button" @click="attempt.reset()" x-text="text(copy.reset)"></button>
+        </div>
+        <p class="prompt-feedback" role="status" x-text="text(scenario.hints[attempt.result] ?? copy[attempt.result])"></p>
+        <template x-if="attempt.result === 'passed'">
+          <div class="prompt-example">
+            <template x-if="scenario.example">
+              <div>
+                <h3 x-text="text(copy.example)"></h3>
+                <ul><template x-for="line in scenario.example"><li x-text="text(line)"></li></template></ul>
+              </div>
+            </template>
+            <template x-if="scenario.solutions">
+              <div>
+                <h3 x-text="text(copy.solutions)"></h3>
+                <ol><template x-for="solution in scenario.solutions"><li x-text="solution.map(id => text(scenario.choices[id])).join(' ')"></li></template></ol>
+              </div>
+            </template>
+          </div>
+        </template>
+      </section>
+    </template>
+    <p role="status" class="prompt-completion" x-text="completed ? text(copy.completed) : ''"></p>
+  </main>
+</body>
+</html>

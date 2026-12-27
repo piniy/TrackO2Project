@@ -1,14 +1,17 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 import { renderContent } from './src/build/content.js';
 import { loadingHead, loadingBody } from './src/build/loading.js';
 import { buildSharedMetadata } from './src/build/site-metadata.js';
 import { researchGallery } from './src/build/research-gallery.js';
+import { courses } from './src/content/courses.js';
+import { renderCourse } from './src/build/course-reader.js';
 import scientificReferences from './src/science/scientific-references.json' with { type: 'json' };
 
-const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
-const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'energy-v2', 'calculator-trial', 'team', 'journey', 'education', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
+const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', 'susun-prompt': 'prompt-lesson', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard', 'akses-akun': 'account-access' };
+const courseRoutes = new Map(courses.filter(course => course.route).map(course => [course.route, course]));
+const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'energy-v2', 'calculator-trial', 'team', 'journey', 'education', 'energy-experiment', 'environment-experiment', 'request-sequence', 'tool-decision', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const referenceList = () => '<ol>' + scientificReferences.map(ref => {
   const [venue, kind] = ref.type.split(' · ');
@@ -22,11 +25,20 @@ export default defineConfig({
   appType: 'mpa',
   plugins: [{
     name: 'tracko2-static-content',
+    configResolved({ mode, envDir }) {
+      const env = loadEnv(mode, envDir, 'VITE_EDUCATION_SUPABASE_');
+      const key = env.VITE_EDUCATION_SUPABASE_PUBLISHABLE_KEY;
+      if (key && !key.startsWith('sb_publishable_')) {
+        throw new Error('Use the Supabase publishable key for the Edukasi browser. Private keys must not enter a Vite build.');
+      }
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, context) {
         if (basename(context.filename) === 'index.html') html = readFileSync(resolve(import.meta.dirname, 'home.html'), 'utf8');
         const page = routes[basename(context.filename, '.html')];
+        const course = courseRoutes.get(basename(context.filename, '.html'));
+        if (course) html = html.replace('<!-- site:course-reader -->', renderCourse(course));
         const sharedMetadata = buildSharedMetadata({
           page: basename(context.filename),
           title: html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? 'TraCkO2',
@@ -55,6 +67,6 @@ export default defineConfig({
   preview: { port: 4173, strictPort: true, proxy: apiProxy },
   build: {
     target: 'es2022',
-    rolldownOptions: { input: Object.fromEntries(Object.keys(routes).map(name => [name, resolve(import.meta.dirname, `${name}.html`)])) }
+    rolldownOptions: { input: Object.fromEntries([...Object.keys(routes), ...courseRoutes.keys()].map(name => [name, resolve(import.meta.dirname, `${name}.html`)])) }
   }
 });

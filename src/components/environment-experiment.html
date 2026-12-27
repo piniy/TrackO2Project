@@ -1,0 +1,30 @@
+<section class="container section education-experiment" id="eksperimen-karbon-air" x-data="environmentExperiment" aria-labelledby="environment-experiment-title">
+  <h2 id="environment-experiment-title">Jelajahi intensitas karbon dan jejak air</h2>
+  <p>Energi TI tetap 1 kWh. Dengan PUE 1,2, energi fasilitas menjadi 1,2 kWh. Faktor pendinginan langsung tetap 0,5 L/kWh TI. Semua angka di sini adalah asumsi simulasi.</p>
+  <div class="experiment-panel" x-cloak>
+    <p>Ubah intensitas karbon, lalu kosongkan intensitas air listrik dan bandingkan hasilnya dengan nilai nol.</p>
+    <div class="experiment-actions">
+      <label class="experiment-field">
+        <span>Intensitas karbon (g CO₂e/kWh fasilitas)</span>
+        <input type="number" min="0" max="1000000000" step="any" inputmode="decimal" x-model="carbonFactor">
+      </label>
+      <label class="experiment-field">
+        <span>Intensitas air listrik (L/kWh fasilitas)</span>
+        <input type="number" min="0" max="1000000000" step="any" inputmode="decimal" x-model="electricityWater">
+      </label>
+    </div>
+    <p x-show="!impact" role="status">Masukkan faktor antara 0 dan 1.000.000.000, atau kosongkan jika datanya belum tersedia.</p>
+    <template x-if="impact">
+      <dl class="experiment-results" aria-live="polite">
+        <div><dt>Energi fasilitas</dt><dd x-text="display(impact.kwh, 'kWh')"></dd></div>
+        <div><dt>Emisi karbon</dt><dd x-text="display(impact.carbonG, 'g CO₂e')"></dd></div>
+        <div><dt>Air pendinginan langsung</dt><dd x-text="display(impact.directMl, 'mL')"></dd></div>
+        <div><dt>Air dari penyediaan listrik</dt><dd x-text="display(impact.indirectMl, 'mL')"></dd></div>
+        <div><dt>Total air</dt><dd x-text="display(impact.totalMl, 'mL')"></dd></div>
+      </dl>
+    </template>
+    <p role="status" x-show="impact && impact.indirectMl === null">Total air memerlukan kedua jalur. Faktor air listrik yang kosong berarti jumlah air dari listrik belum diketahui.</p>
+  </div>
+  <noscript><p>Aktifkan JavaScript untuk mencoba perbandingan.</p></noscript>
+  <a href="#water-research">Baca studi tentang dua jalur air</a>
+</section>
