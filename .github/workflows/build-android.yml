@@ -25,12 +25,15 @@ jobs:
       - name: Test and build debug APK
         run: gradle -p android-tracker testDebugUnitTest assembleDebug
       - name: Sync latest main before publishing
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
         run: |
           git fetch origin main
           git checkout -B main origin/main
       - name: Add APK to website downloads
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
         run: cp android-tracker/app/build/outputs/apk/debug/app-debug.apk public/downloads/tracko2-0.7.0-debug.apk
       - name: Publish APK asset to repository
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
